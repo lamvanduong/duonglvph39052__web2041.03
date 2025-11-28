@@ -18,5 +18,47 @@ class CommentController {
             var_dump($data);
             require_once PATH_VIEW_MAIN_ADMIN;
     }
-    
+
+   public function delete(){
+    try {
+        if (!isset($_GET['id'])) {
+            throw new Exception("Thiếu tham số id");
+        }
+
+        $id = $_GET['id'];
+        $datalistcomment = $this->modelComment->find($id);
+
+        // SAI: if(empty($datalist))
+        if (empty($datalistcomment)) {
+            throw new Exception("Comment không tồn tại id = $id");
+        }
+
+        $this->modelComment->delete($id);
+
+    } catch (\Throwable $th) {
+        throw new Exception("Thao tác xóa lỗi: " . $th->getMessage());
+    }
+
+    header('Location: ' . BASE_URL_ADMIN . '&action=list-comment');
+    exit();
+}
+
+public function show(){
+
+}
+public function edit(){
+  
+}
+public function update(){
+  
+}
+public function create(){
+  
+}
+
+public function store(){
+  
+}
+
+
 }

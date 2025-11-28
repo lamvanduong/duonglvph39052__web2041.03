@@ -17,4 +17,28 @@ class UserController {
             var_dump($data);
             require_once PATH_VIEW_MAIN_ADMIN;
     }
+
+      public function delete(){
+
+}
+
+
+    public function show(){
+
+}
+public function edit(){
+  
+}
+public function update(){
+  
+}
+public function create(){
+  
+}
+
+public function store(){
+  
+}
+
+
 }
