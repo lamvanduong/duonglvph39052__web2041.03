@@ -29,4 +29,16 @@ class CommentModel extends BaseModel {
         $stmt->execute();
         return $stmt->fetch();
     }
+
+public function updateStatus($id, $status) {
+    $sql = "UPDATE `comments` SET `status` = :status WHERE `id` = :id";
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute([
+        ':status' => $status,
+        ':id' => $id
+    ]);
+}
+
+
+    
 }
