@@ -42,7 +42,19 @@ class CategoryModel extends BaseModel {
     $stmt->execute();
 }
 
-// sửa
+// update
+
+    public function update($id,$data){
+        $sql = "UPDATE `categories` 
+                SET 
+                    `name` = '".$data["name"]."', 
+                    `description` = '".$data["description"]."', 
+                    `category_id` = ".$data["category_id"]." 
+                WHERE id = ".$id.";";
+
+        $stml = $this->pdo->prepare($sql);
+        $stml ->execute();
+    }
 
 
 }
