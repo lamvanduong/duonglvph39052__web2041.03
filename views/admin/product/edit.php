@@ -15,6 +15,8 @@
         </select>
     </div>
 
+    <input type="hidden" name="id" value="<?= $product['id'] ?>">
+
     <!-- Tên sản phẩm -->
     <div class="mb-3">
         <label for="name" class="form-label">Tên sản phẩm</label>
