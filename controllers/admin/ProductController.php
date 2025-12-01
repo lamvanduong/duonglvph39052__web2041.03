@@ -13,7 +13,7 @@ class ProductController
         }
 
     public function home() {
-        $title = 'Đây là trang ql sản phẩm';
+        // $title = '';
         require_once PATH_VIEW_ADMIN . 'main.php';
     }
     
@@ -113,9 +113,32 @@ class ProductController
     }
 
    
-   public function update(){
-    
-   }
+   public function update()
+{
+    try {
+
+        $id = $_POST["id"];   
+
+        $data = [
+            'category_id' => $_POST['category_id'],
+            'name'        => $_POST['name'],
+            'description' => $_POST['description'],
+            'price'       => $_POST['price'],
+            'quantily'    => $_POST['quantily'],
+            'image'       => $_POST['image'], 
+        ];
+
+        $this->modelProduct->update($id, $data);
+
+        // chuyển hướng
+        header("Location: " . BASE_URL_ADMIN . "&action=list-product");
+        exit();
+
+    } catch (\Throwable $th) {
+        throw new Exception("Lỗi cập nhật sản phẩm: " . $th->getMessage());
+    }
+}
+
    
 
 }
