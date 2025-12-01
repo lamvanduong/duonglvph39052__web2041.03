@@ -45,6 +45,25 @@ class ProductModel extends BaseModel {
     }
 
      
+    // update
+
+    public function update($id, $data)
+{
+    $sql = "UPDATE `products` SET 
+                `category_id` = '".$data["category_id"]."',
+                `name` = '".$data["name"]."',
+                `description` = '".$data["description"]."',
+                `price` = '".$data["price"]."',
+                `quantily` = '".$data["quantily"]."',
+                `image` = '".$data["image"]."'
+            WHERE id = ".$id."
+            ";
+
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute();
+}
+
+
 
     
      
