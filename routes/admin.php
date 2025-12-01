@@ -22,6 +22,7 @@ match ($action) {
     'show-comment' => (new CommentController)->show(),
     'edit-comment' => (new CommentController)->edit(),
     'update-comment' => (new CommentController)->update(),
+   'reply-comment' => (new CommentController)->update(),
     // ql danh mục
 
     'list-category' => (new CateogoryController)->categorylist(),
@@ -36,10 +37,9 @@ match ($action) {
     // ql user 
     'list-user' => (new UserController())->userlist(),
     'delete-user' =>(new UserController())->delete(),
-    'create-user' =>(new UserController())->create(),
-    'store-user' =>(new UserController())->store(),
-    'show-user' =>(new UserController())->show(),
     'edit-user' =>(new UserController())->edit(),
     'update-user' =>(new UserController())->update(),
+
+
 
 };
