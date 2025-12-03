@@ -22,14 +22,18 @@
     </div>
 
   <div class="mb-3">
-    <label for="is_main" class="form-label">is_main</label>
+    <label for="is_main" class="form-label">Vai trò</label>
     <select name="is_main" id="is_main" class="form-select">
-        <?php foreach($is_main_options as $option): ?>
-            <option value="<?= $option['is_main'] ?>"
-                <?= $option['is_main'] == $usere['is_main'] ? 'selected' : '' ?>>
-                <?= $option['is_main'] ?>
-            </option>
-        <?php endforeach; ?>
+        <option value="0" <?= $usere['is_main'] == 0 ? 'selected' : '' ?>>Người dùng</option>
+        <option value="1" <?= $usere['is_main'] == 1 ? 'selected' : '' ?>>Quản trị viên</option>
+    </select>
+</div>
+
+<div class="mb-3">
+    <label for="status" class="form-label">Trạng thái</label>
+    <select name="status" id="status" class="form-select">
+        <option value="0" <?= $usere['status'] == 0 ? 'selected' : '' ?>>Mở</option>
+        <option value="1" <?= $usere['status'] == 1 ? 'selected' : '' ?>>Khóa</option>
     </select>
 </div>
 
