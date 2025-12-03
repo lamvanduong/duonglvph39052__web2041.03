@@ -4,8 +4,13 @@
 $action = $_GET['action'] ?? '/';
 
 match ($action) {
+
+    // thông kê
+
+   
     '/' => (new ProductController)->home(),
     // ql sản phẩm
+    
     'list-product' => (new ProductController)->index(),
     'delete-product' => (new ProductController)->delete(),
     'create-product' => (new ProductController)->create(),
