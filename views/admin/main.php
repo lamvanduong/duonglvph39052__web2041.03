@@ -19,13 +19,50 @@
     <nav class="navbar navbar-expand-xxl bg-light justify-content-center">
         <ul class="navbar-nav">
             <li class="nav-item">
-                <a class="nav-link text-uppercase" href="<?= BASE_URL ?>"><b>Home</b></a>
+                <a class="nav-link text-uppercase" href="<?= BASE_URL  ?>"><b>Home</b></a>
             </li>
         </ul>
+
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link text-uppercase" href="<?= BASE_URL_ADMIN ?>"><b>Thống Kê</b></a>
+            </li>
+        </ul>
+
+
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link text-uppercase" href="<?= BASE_URL_ADMIN  . '&action=list-category'?>"><b>Quản lý danh mục</b></a>
+        
+</a>
+
+            </li>
+        </ul>
+
+
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link text-uppercase" href="<?= BASE_URL_ADMIN . '&action=list-product' ?>"><b>quản lý sản phẩm</b></a>
+            </li>
+        </ul>
+
+          <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link text-uppercase" href="<?= BASE_URL_ADMIN . '&action=list-user'?>"><b>quản lý người dùng</b></a>
+            </li>
+        </ul>
+       
+
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link text-uppercase" href="<?= BASE_URL_ADMIN . '&action=list-comment'?>"><b>quản lý bình luận</b></a>
+            </li>
+        </ul>
+       
     </nav>
 
     <div class="container">
-        <h1 class="mt-3 mb-3"><?= $title ?? 'Home admin' ?></h1>
+        <h1 class="mt-3 mb-3"><?= $title ?? 'Thống kê' ?></h1>
 
         <div class="row">
             <?php

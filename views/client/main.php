@@ -21,6 +21,15 @@
             <li class="nav-item">
                 <a class="nav-link text-uppercase" href="<?= BASE_URL ?>"><b>Home</b></a>
             </li>
+
+              <li class="nav-item">
+                <a class="nav-link text-uppercase" href="<?= BASE_URL . '?action=login' ?>"><b>Đăng Nhập</b></a>
+            </li>
+
+              <li class="nav-item">
+                <a class="nav-link text-uppercase" href="<?= BASE_URL ?>"><b>Tạo Tài Khoản</b></a>
+            </li>
+
         </ul>
     </nav>
 
@@ -33,6 +42,8 @@
                 require_once PATH_VIEW_CLIENT . $view . '.php';
             }
             ?>
+
+            
         </div>
     </div>
 
