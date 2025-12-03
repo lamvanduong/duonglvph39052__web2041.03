@@ -62,7 +62,7 @@
     </nav>
 
     <div class="container">
-        <h1 class="mt-3 mb-3"><?= $title ?? 'Home admin' ?></h1>
+        <h1 class="mt-3 mb-3"><?= $title ?? 'Thống kê' ?></h1>
 
         <div class="row">
             <?php
