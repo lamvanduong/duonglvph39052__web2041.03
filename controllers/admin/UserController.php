@@ -75,6 +75,10 @@ public function edit(){
         ['is_main' => 0],
         ['is_main' => 1]
     ];
+     $status_main = [
+        ['status' => 0],
+        ['status' => 1]
+    ];
 
     require_once PATH_VIEW_MAIN_ADMIN;
 }
@@ -102,6 +106,7 @@ public function update() {
             'password' => $hashedPassword,
             'email'    => $_POST['email'],
             'is_main'  => isset($_POST['is_main']) ? $_POST['is_main'] : 0,
+             'status'  => isset($_POST['status']) ? $_POST['status'] : 0,
         ];
 
         $this->modelUser->update($id, $data);
