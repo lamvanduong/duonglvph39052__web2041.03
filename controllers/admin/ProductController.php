@@ -5,17 +5,35 @@ class ProductController
     public $modelProduct;
        public $modelCat;
 
+       public  $UserModel;
+
+       public $usercomment;
+
     public function __construct()
         {
             $this->modelProduct = new ProductModel();
             $this->modelCat = new CategoryModel();
+            $this->UserModel = new UserModel();
+            $this->usercomment = new CommentModel();
+            
             
         }
 
-    public function home() {
-        // $title = '';
+   
+
+        // thống kê
+
+ public function home() {
+      
+        $view = 'dashboard/dashboard';
+        $datadasboad = $this->modelProduct->getAll();
+          $datadasboaduser = $this->UserModel->getAll();
+            $datadasboad = $this->modelProduct->getAll();
+            $datadasboadusercomment = $this->usercomment->getAll();
         require_once PATH_VIEW_ADMIN . 'main.php';
     }
+
+
     
     
     public function index(){
@@ -125,8 +143,22 @@ class ProductController
             'description' => $_POST['description'],
             'price'       => $_POST['price'],
             'quantily'    => $_POST['quantily'],
-            'image'       => $_POST['image'], 
+           
+            'image'       => null,
         ];
+
+      
+        $existing = $this->modelProduct->find($id);
+
+      
+        if (isset($_FILES['image']) && !empty($_FILES['image']['name']) && $_FILES['image']['size'] > 0) {
+        
+            $uploaded = upload_file('products', $_FILES['image']);
+            $data['image'] = $uploaded;
+        } else {
+         
+            $data['image'] = $existing['image'] ?? null;
+        }
 
         $this->modelProduct->update($id, $data);
 
@@ -140,5 +172,7 @@ class ProductController
 }
 
    
+
+
 
 }
