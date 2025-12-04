@@ -16,4 +16,20 @@ class  AuthModel extends BaseModel {
         $stmt->execute([':id' => $identifier]);
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
+
+    /**
+     * Insert a new user into the database
+     */
+    public function insert($data){
+        $sql = "INSERT INTO users (username, email, password, is_main, status) 
+                VALUES (:username, :email, :password, :is_main, :status)";
+        $stmt = $this->pdo->prepare($sql);
+        return $stmt->execute([
+            ':username' => $data['username'],
+            ':email' => $data['email'],
+            ':password' => $data['password'], // Should be already hashed
+            ':is_main' => 0, // New users are regular users by default
+            ':status' => 0   // New users are active by default
+        ]);
+    }
 }

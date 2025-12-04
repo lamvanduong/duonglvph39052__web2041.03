@@ -24,6 +24,7 @@ class DetaliProductController {
     }
 
     $view_count =$pro["view_count"] + 1;
+    
 
     $this->productModel->updateViewCount($view_count,$id);
 
@@ -34,4 +35,9 @@ class DetaliProductController {
       }
         require_once PATH_VIEW_MAIN_CLIENT;
     }
+
+    //  chi tiết sản phẩm
+
+  
+   
 }

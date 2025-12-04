@@ -18,9 +18,7 @@
 
     <nav class="navbar navbar-expand-xxl bg-light justify-content-center">
         <ul class="navbar-nav">
-            <li class="nav-item">
-                <a class="nav-link text-uppercase" href="<?= BASE_URL  ?>"><b>Home</b></a>
-            </li>
+           
         </ul>
 
         <ul class="navbar-nav">

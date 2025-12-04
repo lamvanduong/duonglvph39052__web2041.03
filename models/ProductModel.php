@@ -16,7 +16,13 @@ class ProductModel extends BaseModel {
 
         // find 
 
-       
+    //    thông tin sản phẩm
+
+    public function productid(){
+        $sql = 'SELECT * FROM `products` WHERE id ';
+         $stmt = $this->pdo->prepare($sql);
+            $stmt->execute();
+    }
 
         // xóa
 
@@ -86,6 +92,14 @@ class ProductModel extends BaseModel {
         $stmt->execute();
         return $stmt->fetchAll();
     }
+    
+       
+        public function getByCategory($categoryId){
+                $sql = "SELECT pro.*, cat.name as cat_name FROM `products` as pro JOIN categories as cat ON pro.category_id = cat.id WHERE pro.category_id = :cat ORDER BY pro.id DESC";
+                $stmt = $this->pdo->prepare($sql);
+                $stmt->execute([':cat' => $categoryId]);
+                return $stmt->fetchAll();
+        }
        
     public function updateViewCount($view_count , $id){
 

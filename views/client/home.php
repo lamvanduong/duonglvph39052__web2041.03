@@ -67,7 +67,7 @@
                     <!-- Hiển thị nội dung sản phẩm -->
                     <div class="p-2 d-flex align-items-center justify-content-around">
                         <div>
-                            <h5><?= $pro['name'] ?></h5>
+                         <h5><a href="<?= BASE_URL . '?action=detali-product&id=' . $pro['id'] ?>"><?= $pro['name'] ?></a></h5>
                             <span class="fw-bold"> <?= $pro['price'] ?> </span>
                         </div>
                         <button class="btn btn-danger">Mua ngay</button>

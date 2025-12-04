@@ -1,25 +1,33 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
 
+<?php
+// Expecting $pro to be provided by controller (DetaliProductController->show)
+$img = !empty($pro['image']) ? BASE_ASSETS_UPLOADS . $pro['image'] : 'https://via.placeholder.com/500';
+$name = htmlspecialchars($pro['name'] ?? 'Không có tên');
+$price = isset($pro['price']) ? number_format($pro['price'], 0, ',', '.') . '₫' : 'Liên hệ';
+$description = nl2br(htmlspecialchars($pro['description'] ?? '')); 
+$product_code = 'SP' . str_pad($pro['id'] ?? 0, 3, '0', STR_PAD_LEFT);
+$view_count = $pro['view_count'] ?? 0;
+?>
+
 <div class="container py-5">
+
     <div class="row">
         <!-- Ảnh sản phẩm -->
         <div class="col-md-5">
             <div class="card shadow-sm">
-                <img src="https://via.placeholder.com/500" class="card-img-top" alt="Ảnh sản phẩm">
+                <img src="<?= $img ?>" class="card-img-top" alt="<?= $name ?>">
             </div>
         </div>
 
         <!-- Thông tin sản phẩm -->
         <div class="col-md-7">
-            <h2 class="fw-bold">Tên sản phẩm</h2>
-            <p class="text-muted">Mã sản phẩm: SP001</p>
+            <h2 class="fw-bold"><?= $name ?></h2>
+            <p class="text-muted"> Lượt xem: <?= $view_count ?></p>
 
-            <h3 class="text-danger fw-bold mt-3">12.990.000₫</h3>
+            <h3 class="text-danger fw-bold mt-3"><?= $price ?></h3>
 
-            <p class="mt-4">
-                Đây là phần mô tả sản phẩm. Bạn có thể ghi các thông tin nổi bật,
-                tính năng chính hoặc lý do nên mua sản phẩm này.
-            </p>
+            <p class="mt-4"><?= $description ?></p>
 
             <div class="d-flex gap-3 mt-4">
                 <button class="btn btn-primary btn-lg">
@@ -30,36 +38,9 @@
                 </button>
             </div>
         </div>
+       
     </div>
 
-    <!-- Thông số kỹ thuật -->
-    <div class="row mt-5">
-        <div class="col-12">
-            <h4 class="fw-bold">Thông số kỹ thuật</h4>
-            <table class="table table-bordered mt-3">
-                <tr>
-                    <th>Màn hình</th>
-                    <td>AMOLED 6.7 inch</td>
-                </tr>
-                <tr>
-                    <th>Camera</th>
-                    <td>50MP + 12MP</td>
-                </tr>
-                <tr>
-                    <th>Chip</th>
-                    <td>Snapdragon 8 Gen 2</td>
-                </tr>
-                <tr>
-                    <th>Pin</th>
-                    <td>5000mAh - Sạc nhanh 65W</td>
-                </tr>
-                <tr>
-                    <th>Bộ nhớ</th>
-                    <td>8GB RAM - 256GB ROM</td>
-                </tr>
-            </table>
-        </div>
-    </div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>

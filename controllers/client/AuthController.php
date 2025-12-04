@@ -49,7 +49,8 @@ class AuthController {
                 // admin
                 header("Location: " . BASE_URL_ADMIN . "&action=list-user");
             } else {
-                header("Location: " . BASE_URL);
+                // user -> redirect to logged-in home
+                header("Location: " . BASE_URL . "?action=home-clinet-login");
             }
             exit();
 
@@ -57,5 +58,71 @@ class AuthController {
             $error = $e->getMessage();
             $this->loginform($error);
         }
+    }
+
+    //  đăng ký tài khoản
+
+    public function registerform($error = ''){
+        $view = 'register/register';
+        $title = 'Tạo tài khoản';
+        require_once PATH_VIEW_MAIN_CLIENT;
+    }
+    public function registerFormaccount() {
+        try {
+            if (empty($_POST['username']) || empty($_POST['email']) || empty($_POST['password']) || empty($_POST['confirm_password'])) {
+                throw new Exception("Tất cả trường không được để trống");
+            }
+
+            $username = trim($_POST['username']);
+            $email = trim($_POST['email']);
+            $password = $_POST['password'];
+            $confirm_password = $_POST['confirm_password'];
+
+            if ($password !== $confirm_password) {
+                throw new Exception("Mật khẩu không trùng khớp");
+            }
+
+            if (strlen($password) < 6) {
+                throw new Exception("Mật khẩu phải có ít nhất 6 ký tự");
+            }
+
+            $existingUser = $this->modellogin->findByUsername($username);
+            if ($existingUser) {
+                throw new Exception("Tên đăng nhập đã tồn tại");
+            }
+
+            $existingEmail = $this->modellogin->findByIdentifier($email);
+            if ($existingEmail) {
+                throw new Exception("Email đã được đăng ký");
+            }
+
+            $hashedPassword = password_hash($password, PASSWORD_DEFAULT);
+            
+            $data = [
+                'username' => $username,
+                'email' => $email,
+                'password' => $hashedPassword
+            ];
+
+            if ($this->modellogin->insert($data)) {
+                header("Location: " . BASE_URL . "?action=login&success=1");
+                exit();
+            } else {
+                throw new Exception("Lỗi đăng ký tài khoản, vui lòng thử lại");
+            }
+
+        } catch (\Throwable $e) {
+            $error = $e->getMessage();
+            $this->registerform($error);
+        }
+    }
+
+    /**
+     * login tài khoản
+     */
+    public function logout(){
+        session_destroy();
+        header("Location: " . BASE_URL);
+        exit();
     }
 }
