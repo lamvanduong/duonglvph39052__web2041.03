@@ -1,8 +1,11 @@
 
 
+<form action="">
+
 
 <div class="row">
              <table class="table table-striped">
+                
                 <thead>
                     <tr>
                         <th>ID</th>
@@ -30,14 +33,22 @@
             </td>
 
           
-            <td>
-                <button type="button" class="btn btn-primary">Xem</button>
-                <button type="button" class="btn btn-success">Sửa</button>
-                <button type="button" class="btn btn-danger">Xóa</button>
-            </td>
+              <td>
+             <a href="<?= BASE_URL_ADMIN . '&action=edit-comment&id='.$datalistcomment["id"]  ?>" class="btn btn-primary">Sửa</a>
+            <a href="<?= BASE_URL_ADMIN .'&action=reply-comment&id='.$datalistcomment["id"] ?>" class="btn btn-success">Trả Lời</a>
+            <a href="<?= BASE_URL_ADMIN .'&action=delete-comment&id='.$datalistcomment["id"] ?>" class="btn btn-danger"
+            
+            onclick="return confirm('Bạn có muốn xóa không')"
+            >Xóa</a>
+
+            </td>   
         </tr>
     <?php } ?>
 </tbody>
 
             </table>
         </div>
+
+
+
+</form>

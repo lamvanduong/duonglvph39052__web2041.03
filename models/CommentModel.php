@@ -15,6 +15,30 @@ class CommentModel extends BaseModel {
     $stmt = $this->pdo->prepare($sql);
     $stmt->execute();
     return $stmt->fetchAll();
+    }
+
+    public function delete($id){
+        $sql = "DELETE FROM `comments` WHERE id = $id";
+         $stml = $this->pdo->prepare($sql);
+          $stml->execute();
+    }
+
+    public function find($id){
+       $sql ="SELECT * FROM `comments` WHERE id = $id";
+         $stmt = $this->pdo->prepare($sql);
+        $stmt->execute();
+        return $stmt->fetch();
+    }
+
+public function updateStatus($id, $status) {
+    $sql = "UPDATE `comments` SET `status` = :status WHERE `id` = :id";
+    $stmt = $this->pdo->prepare($sql);
+    $stmt->execute([
+        ':status' => $status,
+        ':id' => $id
+    ]);
 }
 
+
+    
 }
