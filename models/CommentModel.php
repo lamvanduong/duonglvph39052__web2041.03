@@ -30,6 +30,18 @@ class CommentModel extends BaseModel {
         return $stmt->fetch();
     }
 
+    public function getByProductId($productId) {
+        $sql = "SELECT c.*, u.username AS user_name
+                FROM comments c
+                LEFT JOIN users u ON c.user_id = u.id
+                WHERE c.product_id = :product_id
+                ORDER BY c.id DESC";
+
+        $stmt = $this->pdo->prepare($sql);
+        $stmt->execute([':product_id' => $productId]);
+        return $stmt->fetchAll();
+    }
+
 public function updateStatus($id, $status) {
     $sql = "UPDATE `comments` SET `status` = :status WHERE `id` = :id";
     $stmt = $this->pdo->prepare($sql);
