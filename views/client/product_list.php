@@ -20,7 +20,7 @@
 </form>
 
 
-<!-- Product cards wrapper -->
+
 <div id="productCards" class="row">
     <?php if (empty($data)) : ?>
         <div class="col-12">
@@ -39,16 +39,16 @@
 
                     <img src="<?= $img ?>" 
                          class="card-img-top" 
-                         alt="<?= htmlspecialchars($item['name']) ?>" 
+                         alt="<?= $item['name'] ?>" 
                          style="object-fit:cover; height:180px;">
 
                     <div class="card-body d-flex flex-column">
                         <h5 class="card-title" style="font-size:1rem">
-                            <?= htmlspecialchars($item['name']) ?>
+                            <?= $item['name'] ?>
                         </h5>
 
                         <p class="card-text text-muted mb-2" style="font-size:.9rem">
-                            <?= htmlspecialchars($item['cat_name'] ?? '') ?>
+                            <?= $item['cat_name'] ?? '' ?>
                         </p>
 
                         <p class="card-text fw-bold mt-auto">
