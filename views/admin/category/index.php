@@ -3,14 +3,16 @@
 
 <div class="row">
              <table class="table table-striped">
+                             <a href="<?=  BASE_URL_ADMIN .'&action=create-category' ?>" class="btn btn-danger">Thêm sản danh mục</a>
+
                 <thead>
                     <tr>
                         <th>ID</th>
                        
                         <th>Tên</th>
-                        <th>Danh mục</th>
-                        <th>Mô tả</th>
                       
+                        <th>Mô tả</th>
+                        <th>Danh mục</th>
                         <th>Hành động</th>
                     </tr>
                 </thead>
@@ -21,14 +23,20 @@
            
             <td><?= $datalistcategory['name'] ?></td>
             <td><?= $datalistcategory['description'] ?></td>
-        <td><?= $datalistcategory['category_id'] ?></td>
+        <td><?= $datalistcategory['cat_name'] ?></td>
 
             
-            <td>
-                <button type="button" class="btn btn-primary">Xem</button>
-                <button type="button" class="btn btn-success">Sửa</button>
-                <button type="button" class="btn btn-danger">Xóa</button>
-            </td>
+             </td>
+
+          
+              <td>
+            <a href="<?= BASE_URL_ADMIN .'&action=edit-category&id='.$datalistcategory["id"] ?>" class="btn btn-success">Sửa</a>
+            <a href="<?= BASE_URL_ADMIN .'&action=delete-category&id='.$datalistcategory["id"] ?>" class="btn btn-danger"
+            
+            onclick="return confirm('Bạn có muốn xóa không')"
+            >Xóa</a>
+
+            </td>   
         </tr>
     <?php } ?>
 </tbody>

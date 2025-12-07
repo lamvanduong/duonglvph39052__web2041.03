@@ -3,6 +3,8 @@
 
 <div class="row">
              <table class="table table-striped">
+
+             <a href="<?=  BASE_URL_ADMIN .'&action=create-product' ?>" class="btn btn-danger">Thêm sản phẩm mới</a>
                 <thead>
                     <tr>
                         <th>ID</th>
@@ -20,7 +22,7 @@
         <tr>
             <td><?= $key + 1 ?></td>
             <td>
-                <img src="../assets/uploads/products/san-pham_ao-blazer-01.webp" alt="" width="50">
+                <img src="<?= BASE_ASSETS_UPLOADS. $datalist["image"] ?>" alt="" width="50">
             </td>
             <td><?= $datalist['name'] ?></td>
             <td><?= $datalist['cat_name'] ?></td>
@@ -28,9 +30,12 @@
             <td><?= $datalist['price'] ?></td>
             <td><?= $datalist['quantily'] ?></td>
             <td>
-                <button type="button" class="btn btn-primary">Xem</button>
-                <button type="button" class="btn btn-success">Sửa</button>
-                <button type="button" class="btn btn-danger">Xóa</button>
+            <a href="<?= BASE_URL_ADMIN .'&action=edit-prorduct&id='.$datalist["id"] ?>" class="btn btn-success">Sửa</a>
+            <a href="<?= BASE_URL_ADMIN .'&action=delete-product&id='.$datalist["id"] ?>" class="btn btn-danger"
+            
+            onclick="return confirm('Bạn có muốn xóa không')"
+            >Xóa</a>
+
             </td>
         </tr>
     <?php } ?>
