@@ -35,7 +35,6 @@
           
               <td>
              <a href="<?= BASE_URL_ADMIN . '&action=edit-comment&id='.$datalistcomment["id"]  ?>" class="btn btn-primary">Sửa</a>
-            <a href="<?= BASE_URL_ADMIN .'&action=reply-comment&id='.$datalistcomment["id"] ?>" class="btn btn-success">Trả Lời</a>
             <a href="<?= BASE_URL_ADMIN .'&action=delete-comment&id='.$datalistcomment["id"] ?>" class="btn btn-danger"
             
             onclick="return confirm('Bạn có muốn xóa không')"
