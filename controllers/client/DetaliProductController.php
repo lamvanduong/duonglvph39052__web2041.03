@@ -28,15 +28,18 @@ class DetaliProductController {
 
     $this->productModel->updateViewCount($view_count,$id);
 
-         $view = 'detali_product';
-        $title = 'chi tiết sản phẩm';
+    
+      $commentModel = new CommentModel();
+      $comments = $commentModel->getByProductId($id);
+
+      $view = 'detali_product';
+      $title = 'chi tiết sản phẩm';
       } catch (Exception $ex) {
         throw new Exception('lỗi thao tác');
       }
         require_once PATH_VIEW_MAIN_CLIENT;
     }
 
-    //  chi tiết sản phẩm
 
   
    
