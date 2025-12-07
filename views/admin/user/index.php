@@ -23,7 +23,6 @@
                     <button class="btn btn-primary">   <?= $datalistuserlist['status'] == 0 ? 'Mở' : 'Khóa' ?></button>
             </td>                    <td>
                         <?php if($datalistuserlist['is_main'] != 1): ?>
-                            <a href="<?= BASE_URL_ADMIN . '&action=show-user&id='.$datalistuserlist["id"] ?>" class="btn btn-primary">Xem</a>
                             <a href="<?= BASE_URL_ADMIN .'&action=edit-user&id='.$datalistuserlist["id"] ?>" class="btn btn-success">Sửa</a>
                            
                         <?php endif; ?>
