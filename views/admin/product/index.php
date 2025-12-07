@@ -30,7 +30,6 @@
             <td><?= $datalist['price'] ?></td>
             <td><?= $datalist['quantily'] ?></td>
             <td>
-             <a href="<?= BASE_URL_ADMIN . '&action=show-product&id='.$datalist["id"]  ?>" class="btn btn-primary">Xem</a>
             <a href="<?= BASE_URL_ADMIN .'&action=edit-prorduct&id='.$datalist["id"] ?>" class="btn btn-success">Sửa</a>
             <a href="<?= BASE_URL_ADMIN .'&action=delete-product&id='.$datalist["id"] ?>" class="btn btn-danger"
             
