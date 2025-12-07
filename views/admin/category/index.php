@@ -30,7 +30,6 @@
 
           
               <td>
-             <a href="<?= BASE_URL_ADMIN . '&action=show-category&id='.$datalistcategory["id"]  ?>" class="btn btn-primary">Xem</a>
             <a href="<?= BASE_URL_ADMIN .'&action=edit-category&id='.$datalistcategory["id"] ?>" class="btn btn-success">Sửa</a>
             <a href="<?= BASE_URL_ADMIN .'&action=delete-category&id='.$datalistcategory["id"] ?>" class="btn btn-danger"
             
